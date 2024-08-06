@@ -1,0 +1,47 @@
+[package]
+name = "miniread"
+version = "0.0.1"
+description = "iRead: Intelligent Real Aggregated Data"
+authors = ["Axentiva Solution & Yovani Torres Favier"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "miniread_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.0-beta", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0-beta", features = ["tray-icon", "image-ico", "image-png"]  }
+tauri-plugin-shell = "2.0.0-beta"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+redis = { version = "0.25.4", features = ["tokio-comp"] } 
+base64 = "0.13.0"
+tokio = { version = "1", features = ["full"] }
+image = "0.23.14"
+xcap = "0.0.10"
+lazy_static = "1.5.0"
+cron = "0.12.1"
+tokio_schedule = "0.3.2"
+uuid = { version = "1.3", features = ["v4"] }
+tauri-plugin-websocket = "2.0.0-beta.9"
+
+
+[profile.dev]
+incremental = true
+strip = false
+lto = false
+opt-level = 0
+
+[profile.dev.package."*"]
+opt-level = 0
+incremental = true
+
+[profile.dev.build-override]
+opt-level = 0
+incremental = true
+
